@@ -26,8 +26,4 @@ outgoing:
   request_timeout: 3.0
   max_request_timeout: 15.0
 
-botdetection:
-  ip_limit:
-    enabled: false
-
 limiter: false

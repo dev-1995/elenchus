@@ -12,5 +12,5 @@ trusted_proxies = [
 ]
 
 [botdetection.ip_limit]
-enabled = false
+filter_link_local = false
 link_token = false
