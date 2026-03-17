@@ -1,0 +1,623 @@
+:root,
+[data-theme="dark"] {
+  --bg: #0c0c0f;
+  --bg-elevated: #141419;
+  --card: #18181c;
+  --card-hover: #1c1c22;
+  --text: #fafafa;
+  --text-secondary: #a1a1aa;
+  --muted: #71717a;
+  --openai: #10b981;
+  --gemini: #3b82f6;
+  --claude: #f59e0b;
+  --agree: #22c55e;
+  --disagree: #f97316;
+  --border: #27272a;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg-elevated: #ffffff;
+  --card: #ffffff;
+  --card-hover: #f8fafc;
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --muted: #64748b;
+  --openai: #047857;
+  --gemini: #1d4ed8;
+  --claude: #b45309;
+  --agree: #15803d;
+  --disagree: #ea580c;
+  --border: #cbd5e1;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.session-plan {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.session-plan h2 {
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+.session-plan .problem {
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.session-plan .aspects {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.main-content {
+  background: var(--bg) !important;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.app-header-tag {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.app-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+.app-icon--muted {
+  opacity: 0.6;
+}
+/* Theme and voice toggles: taller, compact width, icons centered and never clipped */
+.theme-switch.ant-switch,
+.voice-switch.ant-switch {
+  min-width: 52px !important;
+  height: 28px !important;
+}
+/* Each side of the switch gets enough space for the icon so nothing clips */
+.theme-switch .ant-switch-inner,
+.voice-switch .ant-switch-inner {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 4px;
+  height: 100%;
+}
+.theme-switch .ant-switch-inner-checked,
+.theme-switch .ant-switch-inner-unchecked,
+.voice-switch .ant-switch-inner-checked,
+.voice-switch .ant-switch-inner-unchecked {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  max-width: 50%;
+  overflow: hidden;
+}
+.switch-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.theme-switch .switch-icon,
+.voice-switch .switch-icon {
+  font-size: 12px;
+  display: block;
+  line-height: 1;
+}
+.voice-switch .switch-icon--off {
+  opacity: 0.5;
+}
+
+/* Header toggle for sidebar (always visible so user can open/close) */
+.sider-header-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 18px;
+}
+.sider-header-toggle:hover {
+  color: var(--text);
+  background: var(--card-hover);
+}
+
+/* Sider trigger at bottom of sidebar: expand/collapse */
+.sider-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 48px;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  font-size: 16px;
+}
+.sider-trigger:hover {
+  color: #fff;
+}
+.ant-layout-sider-collapsed .sider-trigger {
+  width: 100%;
+}
+
+/* Collapsed sider: only icon, no text (avoids clipping) */
+.sider-collapsed-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+  min-height: 48px;
+}
+.sider-collapsed-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 20px;
+  cursor: default;
+}
+
+/* Segmented view tabs (modern pill group) */
+.view-tabs {
+  display: inline-flex;
+  background: var(--bg-elevated);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+.view-tabs button {
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.view-tabs button:hover {
+  color: var(--text);
+  background: var(--card-hover);
+}
+.view-tabs button.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+/* Session plan: compact context strip */
+.session-plan-strip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+.session-plan-strip .problem {
+  font-weight: 600;
+  color: var(--text);
+}
+.session-plan-strip .aspects {
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.timeline {
+  margin: 1rem 0;
+}
+
+/* Point = debate topic section with chat-style messages */
+.point-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.point-card .ant-card-head {
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 0 1rem;
+}
+.point-card .ant-card-body {
+  padding: 1rem;
+}
+
+/* Chat-style turn: avatar + bubble (Omnize-inspired) */
+.turn-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 1rem;
+  align-items: flex-start;
+}
+.turn-row:last-child {
+  margin-bottom: 0;
+}
+.turn-avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: #fff;
+  text-transform: uppercase;
+}
+.turn-avatar.openai { background: linear-gradient(135deg, var(--openai), #059669); }
+.turn-avatar.gemini { background: linear-gradient(135deg, var(--gemini), #1d4ed8); }
+.turn-avatar.claude { background: linear-gradient(135deg, var(--claude), #b45309); }
+.turn-bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.turn.openai .turn-bubble { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); }
+.turn.gemini .turn-bubble { background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.35); }
+.turn.claude .turn-bubble { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.35); }
+[data-theme="light"] .turn.openai .turn-bubble { background: rgba(4, 120, 87, 0.08); border-color: rgba(4, 120, 87, 0.3); }
+[data-theme="light"] .turn.gemini .turn-bubble { background: rgba(29, 78, 216, 0.08); border-color: rgba(29, 78, 216, 0.3); }
+[data-theme="light"] .turn.claude .turn-bubble { background: rgba(180, 83, 9, 0.08); border-color: rgba(180, 83, 9, 0.3); }
+.turn .agent-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+.turn .agent-line span {
+  color: var(--text-secondary);
+}
+.agent-line--agree {
+  color: var(--agree);
+}
+.agent-line--agree .role-icon--agree {
+  color: var(--agree);
+}
+.agent-line--agree span {
+  color: var(--agree);
+}
+.agent-line--disagree {
+  color: var(--disagree);
+}
+.agent-line--disagree .role-icon--disagree {
+  color: var(--disagree);
+}
+.agent-line--disagree span {
+  color: var(--disagree);
+}
+.agent-line--propose .role-icon--propose {
+  color: var(--text-secondary);
+}
+.turn.openai .agent-line--propose span { color: var(--openai); }
+.turn.gemini .agent-line--propose span { color: var(--gemini); }
+.turn.claude .agent-line--propose span { color: var(--claude); }
+.role-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.role-icon--agree {
+  color: var(--agree);
+}
+.role-icon--disagree {
+  color: var(--disagree);
+}
+.role-icon--propose {
+  color: var(--text-secondary);
+}
+.turn .content {
+  margin-top: 0.25rem;
+  color: var(--text);
+}
+.turn .industry {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+}
+
+.agreed-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 0.75rem;
+  align-items: flex-start;
+}
+.agreed-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--agree), #15803d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+}
+.agreed {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--text);
+}
+[data-theme="light"] .agreed {
+  background: rgba(21, 128, 61, 0.12);
+  border-color: rgba(21, 128, 61, 0.4);
+  color: #0f172a;
+}
+
+/* Final spec card */
+.final-card .ant-card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+.final {
+  background: var(--card);
+  border: 2px solid var(--agree);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.final .plan-ready {
+  color: var(--agree);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.final h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.final .plan,
+.final .remarks {
+  color: var(--text);
+}
+.final .plan {
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  max-height: 60vh;
+  overflow: auto;
+  padding-right: 0.5rem;
+}
+.final .remarks {
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+}
+.final-card .ant-card,
+.final-card .ant-card-head,
+.final-card .ant-card-body {
+  color: var(--text);
+}
+
+/* Markdown-rendered content (turns, plan, remarks) */
+.markdown-content {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.markdown-content p {
+  margin: 0 0 0.5rem;
+}
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+.markdown-content ul, .markdown-content ol {
+  margin: 0.35rem 0;
+  padding-left: 1.25rem;
+}
+.markdown-content li {
+  margin-bottom: 0.2rem;
+}
+.markdown-content code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: var(--text);
+}
+[data-theme="light"] .markdown-content code {
+  background: rgba(0, 0, 0, 0.06);
+  color: #0f172a;
+}
+.markdown-content pre {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  overflow: auto;
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+[data-theme="light"] .markdown-content pre {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.markdown-content pre code {
+  background: none;
+  padding: 0;
+}
+/* Mermaid blocks: when pre wraps only the mermaid component, strip pre styling */
+.markdown-content pre:has(.markdown-content-mermaid) {
+  background: none;
+  padding: 0;
+  overflow: visible;
+}
+.markdown-content-mermaid,
+.markdown-content .mermaid-block {
+  margin: 0.75rem 0;
+}
+.markdown-content .mermaid-block.loading {
+  color: var(--muted);
+  min-height: 40px;
+}
+.markdown-content .mermaid-block.error {
+  color: #f87171;
+  font-size: 0.85rem;
+}
+.markdown-content strong {
+  font-weight: 600;
+}
+.markdown-content h1, .markdown-content h2, .markdown-content h3 {
+  font-size: 1rem;
+  margin: 0.75rem 0 0.35rem;
+  font-weight: 600;
+}
+.markdown-content h1 { font-size: 1.1rem; }
+.markdown-content blockquote {
+  border-left: 3px solid var(--muted);
+  margin: 0.5rem 0;
+  padding-left: 0.75rem;
+  color: var(--muted);
+}
+.markdown-content a {
+  color: var(--openai);
+  text-decoration: none;
+}
+.markdown-content a:hover {
+  text-decoration: underline;
+}
+.markdown-content table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+.markdown-content th, .markdown-content td {
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+}
+.markdown-content th {
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.status {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.view-toggle button {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.view-toggle button.active {
+  background: var(--border);
+  border-color: var(--muted);
+}
+
+.diagram-tab {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.diagram-tab h2 {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.diagram-tab-item {
+  margin-bottom: 1rem;
+}
+
+.diagram-tab-empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}

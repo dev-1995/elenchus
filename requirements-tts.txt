@@ -1,0 +1,4 @@
+# Optional: for --tts (live thinking voice). Install with: pip install -r requirements-tts.txt
+# Base requirements still required: pip install -r requirements.txt
+kittentts @ https://github.com/KittenML/KittenTTS/releases/download/0.8.1/kittentts-0.8.1-py3-none-any.whl
+sounddevice>=0.4.0

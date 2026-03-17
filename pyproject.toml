@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elenchus"
+version = "0.1.0"
+description = "Multi-agent debate CLI with live UI and TTS"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0.0",
+    "google-generativeai>=0.8.0",
+    "anthropic>=0.18.0",
+    "flask>=3.0.0",
+    "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+tts = [
+    "kittentts @ https://github.com/KittenML/KittenTTS/releases/download/0.8.1/kittentts-0.8.1-py3-none-any.whl",
+    "sounddevice>=0.4.0",
+]
+
+[project.scripts]
+elenchus = "elenchus.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["elenchus*"]

@@ -1,0 +1,36 @@
+# Elenchus: app + free web search (SearXNG). One stack, no search API keys.
+#   docker compose up --build
+# Open http://localhost:8586. Web search is on automatically.
+services:
+  elenchus:
+    build: .
+    ports:
+      - "8586:8586"
+    volumes:
+      - elenchus-data:/data
+    environment:
+      - PORT=8586
+      - ELENCHUS_DB_PATH=/data/elenchus.db
+      - SEARXNG_URL=http://searxng:8080
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    depends_on:
+      - searxng
+
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    ports:
+      - "8585:8080"
+    volumes:
+      # Read-write so container entrypoint can chown; avoid "Read-only file system" at startup
+      - ./searxng/config:/etc/searxng
+      - searxng-data:/var/cache/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8585/
+    restart: unless-stopped
+
+volumes:
+  elenchus-data: {}
+  searxng-data: {}

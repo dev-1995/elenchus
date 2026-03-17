@@ -1,0 +1,12 @@
+# syntax=docker/dockerfile:1
+# Frontend dev: Node + Yarn 1.x (matches host yarn.lock); source mounted at run time for hot reload.
+FROM node:20-alpine
+WORKDIR /app/ui
+RUN corepack enable && corepack prepare yarn@1.22.22 --activate
+COPY ui/package.json ui/yarn.lock ./
+# Reuse Yarn cache across builds for faster installs when only source changes
+RUN --mount=type=cache,target=/yarn-cache \
+    YARN_CACHE_FOLDER=/yarn-cache yarn install
+EXPOSE 5173
+# Vite dev server; --host 0.0.0.0 so it's reachable from host when running in Docker
+CMD ["yarn", "run", "dev"]

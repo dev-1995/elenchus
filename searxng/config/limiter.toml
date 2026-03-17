@@ -1,0 +1,16 @@
+# Trust proxies so SearXNG uses X-Forwarded-For / X-Real-IP when called from
+# the Elenchus backend (Docker network). Stops "X-Forwarded-For nor X-Real-IP
+# header is set!" errors. See https://docs.searxng.org/admin/searx.limiter.html
+
+[botdetection]
+trusted_proxies = [
+  '127.0.0.0/8',
+  '::1',
+  '192.168.0.0/16',
+  '172.16.0.0/12',   # Docker default bridge
+  '10.0.0.0/8',
+  'fd00::/8',
+]
+
+[botdetection.ip_limit]
+link_token = false

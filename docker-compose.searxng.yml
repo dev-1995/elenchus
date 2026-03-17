@@ -1,0 +1,20 @@
+# Optional: run SearXNG (open-source metasearch) for agent web search.
+# Usage:
+#   docker compose -f docker-compose.searxng.yml up -d
+#   export SEARXNG_URL=http://localhost:8585
+#   elenchus run "Your problem"
+# Elenchus will send search queries to SearXNG and inject results for agents to cite.
+services:
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    ports:
+      - "8585:8080"
+    volumes:
+      - ./searxng/config:/etc/searxng:ro
+      - searxng-data:/var/cache/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8585/
+    restart: unless-stopped
+
+volumes:
+  searxng-data: {}

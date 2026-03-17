@@ -1,0 +1,65 @@
+# Dev setup: backend, frontend, and free web search (SearXNG). Volume mounts for hot reload.
+#   docker compose -f docker-compose.dev.yml up --build
+#   Open http://localhost:5173. Web search is on automatically.
+
+services:
+  elenchus:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend.dev
+    ports:
+      - "8586:8586"
+    volumes:
+      - ./elenchus:/app/elenchus:ro
+      - ./wsgi.py:/app/wsgi.py:ro
+      - elenchus-data:/data
+    environment:
+      - FLASK_APP=wsgi:app
+      - FLASK_DEBUG=1
+      - PORT=8586
+      - ELENCHUS_DB_PATH=/data/elenchus.db
+      - SEARXNG_URL=http://searxng:8080
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    depends_on:
+      - searxng
+    healthcheck:
+      interval: 5s
+      timeout: 2s
+      retries: 3
+      start_period: 5s
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8586/api/config')"]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./ui:/app/ui
+      # Prevent overwriting node_modules from host
+      - /app/ui/node_modules
+    environment:
+      - VITE_PROXY_TARGET=http://elenchus:8586
+    depends_on:
+      elenchus:
+        condition: service_healthy
+
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    ports:
+      - "8585:8080"
+    volumes:
+      # Read-write so container entrypoint can chown; avoid "Read-only file system" at startup
+      - ./searxng/config:/etc/searxng
+      - searxng-data:/var/cache/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8585/
+    restart: unless-stopped
+
+volumes:
+  elenchus-data: {}
+  searxng-data: {}

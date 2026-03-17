@@ -1,0 +1,27 @@
+# Minimal SearXNG config for Elenchus: enable JSON output for the search API.
+# See https://docs.searxng.org/admin/settings/settings_search.html
+# Removed: google (403), duckduckgo (CAPTCHA), wikidata (timeout), ahmia/torch (load failures),
+# brave (rate limit: "Too many request (suspended_time=180)").
+use_default_settings:
+  engines:
+    remove:
+      - google
+      - duckduckgo
+      - wikidata
+      - ahmia
+      - torch
+      - brave
+
+server:
+  secret_key: "change-me-in-production"
+  limiter: false
+
+# Slightly higher timeouts to reduce engine timeout errors in logs
+outgoing:
+  request_timeout: 3.0
+  max_request_timeout: 15.0
+
+search:
+  formats:
+    - html
+    - json

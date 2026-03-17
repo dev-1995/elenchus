@@ -1,0 +1,175 @@
+/* ResolveFlow-style flow graph: soft nodes, dot grid */
+.debate-graph-container {
+  width: 100%;
+  height: 70vh;
+  min-height: 420px;
+  background: var(--bg-elevated, var(--card));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+.debate-graph-container .react-flow__background {
+  background-color: var(--bg-elevated, var(--card));
+}
+
+.debate-graph-container .react-flow__edges svg {
+  overflow: visible !important;
+}
+
+/* Ensure edges are visible in both themes (inline style from edge.style wins; this is fallback) */
+.debate-graph-container .react-flow__edge-path {
+  stroke-width: 3px !important;
+  stroke-opacity: 1;
+  vector-effect: non-scaling-stroke;
+}
+.debate-graph-container .react-flow__edge {
+  z-index: 10;
+}
+
+.graph-empty {
+  width: 100%;
+  height: 70vh;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated, var(--card));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Modern node pills: always readable text per theme */
+.graph-node {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  max-width: 280px;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  line-height: 1.35;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s, transform 0.15s;
+  color: var(--text);
+}
+
+.graph-node:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.graph-node--problem {
+  background: var(--card);
+  border-color: var(--muted);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.graph-node--point {
+  background: var(--card);
+  border-color: var(--gemini);
+  border-width: 2px;
+  color: var(--text);
+}
+
+[data-theme="light"] .graph-node--point {
+  background: rgba(29, 78, 216, 0.1);
+  border-color: var(--gemini);
+  color: #0f172a;
+}
+
+.graph-node--turn {
+  background: var(--card);
+  color: var(--text);
+}
+
+.graph-node--turn.graph-node--openai {
+  border-left: 4px solid var(--openai);
+}
+
+.graph-node--turn.graph-node--gemini {
+  border-left: 4px solid var(--gemini);
+}
+
+.graph-node--turn.graph-node--claude {
+  border-left: 4px solid var(--claude, #f59e0b);
+}
+
+[data-theme="light"] .graph-node--turn {
+  background: var(--bg-elevated);
+  color: #0f172a;
+}
+
+.graph-node--agreement {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: var(--agree);
+  border-width: 2px;
+  color: var(--text);
+}
+
+[data-theme="light"] .graph-node--agreement {
+  background: rgba(21, 128, 61, 0.14);
+  border-color: var(--agree);
+  color: #0f172a;
+}
+
+.graph-node--final {
+  background: rgba(34, 197, 94, 0.2);
+  border: 2px solid var(--agree);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2);
+  color: var(--text);
+}
+
+[data-theme="light"] .graph-node--final {
+  background: rgba(21, 128, 61, 0.18);
+  color: #0f172a;
+}
+
+/* Legend: pill style */
+.graph-legend {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary, var(--muted));
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.graph-legend-item {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.graph-legend-item.flow {
+  background: var(--muted);
+}
+
+.graph-legend-item.support {
+  background: var(--agree);
+}
+
+.graph-legend-item.path {
+  background: var(--text);
+  opacity: 0.5;
+}
+
+.graph-node--on-path {
+  opacity: 1;
+}
+
+.graph-node--dim {
+  opacity: 0.45;
+}
