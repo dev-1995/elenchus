@@ -118,7 +118,7 @@ def research_context_block(problem: str, aspect: str) -> str:
         "Web search results:\n\n"
         + raw
         + "\n\n"
-        "**Instruction:** Use the above research to support your position. Cite sources (e.g. [Source: title (url)] or [1], [2]). "
+        "**Instruction:** Use the above research to support your position. Cite as clickable links: [Source: title (url)] or [title](url). If using [1][2], list refs at end as [1]: url, [2]: url. "
         "Do not ignore this research—reference it when making your point.\n\n"
         "---\n\n"
     )

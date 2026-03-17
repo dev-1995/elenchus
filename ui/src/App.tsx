@@ -82,6 +82,7 @@ export default function App() {
   const [researchAvailable, setResearchAvailable] = useState(false);
   const finalRef = useRef<HTMLDivElement>(null);
   const [themeMode, setThemeMode] = useState<"dark" | "light">(getStoredTheme);
+  const [thinkingAgent, setThinkingAgent] = useState<string | null>(null);
 
   const ttsQueueRef = useRef<{ text: string; agent?: string }[]>([]);
   const ttsSpeakingRef = useRef(false);
@@ -202,12 +203,16 @@ export default function App() {
       .catch(() => setResearchAvailable(false));
   }, []);
 
-  useEffect(() => {
-    fetch("/api/sessions?limit=30")
+  // Load past sessions on mount and when a debate finishes so session IDs are always visible
+  const loadPastSessions = () => {
+    fetch("/api/sessions?limit=50")
       .then((r) => r.json())
       .then((data: SessionSummary[]) => setPastSessions(Array.isArray(data) ? data : []))
       .catch(() => setPastSessions([]));
-  }, [status === "Done."]);
+  };
+  useEffect(() => {
+    loadPastSessions();
+  }, []);
 
   useEffect(() => {
     if (selectedSession) return;
@@ -221,6 +226,7 @@ export default function App() {
       if (data.type === "connected" || data.type === "ping") return;
 
       if (data.type === "start") {
+        setThinkingAgent(null);
         if (data.research_available != null) setResearchAvailable(data.research_available);
         setSessionPlan({
           problem: data.problem ?? "—",
@@ -230,7 +236,14 @@ export default function App() {
         return;
       }
 
+      if (data.type === "agent_thinking") {
+        setThinkingAgent(data.agent);
+        setStatus(`${agentLabel(data.agent)} is thinking…`);
+        return;
+      }
+
       if (data.type === "turn") {
+        setThinkingAgent(null);
         if (speakAloudRef.current && data.content) speakWithBrowserTTS(data.content, data.agent);
         const turn: TurnState = {
           agent: data.agent,
@@ -255,10 +268,12 @@ export default function App() {
           });
           return next;
         });
+        setStatus("Debate in progress…");
         return;
       }
 
       if (data.type === "agreement") {
+        setThinkingAgent(null);
         if (speakAloudRef.current && data.text) speakWithBrowserTTS("Agreed: " + data.text);
         setPoints((prev) => {
           const next = new Map(prev);
@@ -281,15 +296,13 @@ export default function App() {
       }
 
       if (data.type === "final_plan") {
+        setThinkingAgent(null);
         const sessionId = "session_id" in data ? data.session_id : undefined;
         setStatus(sessionId != null ? `Done. Saved as session #${sessionId}` : "Done.");
         setFinalPlan({ plan: data.plan ?? "—", remarks: data.remarks ?? "—" });
         es.close();
         if (sessionId != null) {
-          fetch("/api/sessions")
-            .then((r) => r.json())
-            .then((list: SessionSummary[]) => setPastSessions(list))
-            .catch(() => {});
+          loadPastSessions();
           fetch(`/api/sessions/${sessionId}`)
             .then((r) => r.json())
             .then((full: SessionFull) => setSelectedSession(full))
@@ -367,6 +380,9 @@ export default function App() {
                     }}
                   >
                     <div style={{ width: "100%" }}>
+                      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", marginBottom: 2 }}>
+                        Session #{item.id}
+                      </div>
                       <Text ellipsis style={{ color: "rgba(255,255,255,0.85)", fontSize: 13 }}>
                         {item.problem || "Untitled"}
                       </Text>
@@ -399,7 +415,7 @@ export default function App() {
               <span className="app-header-tag">Agent debate</span>
               {selectedSession && (
                 <Tag color="blue" onClick={() => setSelectedSession(null)} style={{ cursor: "pointer" }}>
-                  Clear selection
+                  Session #{selectedSession.id} · Clear selection
                 </Tag>
               )}
               <span className="app-header-actions">
@@ -520,6 +536,16 @@ export default function App() {
                     )}
                   </Card>
                 ))}
+                {thinkingAgent && viewMode === "normal" && (
+                  <div className="turn-row turn turn--thinking">
+                    <div className={`turn-avatar ${thinkingAgent}`} title={agentLabel(thinkingAgent)}>
+                      {agentInitial(thinkingAgent)}
+                    </div>
+                    <div className="turn-bubble turn-bubble--thinking">
+                      <span className="thinking-text">{agentLabel(thinkingAgent)} is thinking…</span>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 

@@ -155,6 +155,8 @@ def create_app(ui_dir: Path) -> Flask:
             from .session_collector import make_collector
             fd, path = tempfile.mkstemp(suffix=".jsonl")
             os.close(fd)
+            payload = None
+            sid = None
             try:
                 scratchpad_path = Path(path)
                 # Forward all events except final_plan; we emit final_plan after saving so it includes session_id
@@ -174,11 +176,17 @@ def create_app(ui_dir: Path) -> Flask:
                 )
                 if sid:
                     log.info("Session saved: id=%s", sid)
-                # Emit final_plan with session_id so the UI can show "Saved as session #N" and open it
-                push_event({"type": "final_plan", "plan": payload.get("plan", ""), "remarks": payload.get("remarks", ""), "session_id": sid})
             except Exception as e:
                 log.exception("Debate or session save failed: %s", e)
             finally:
+                # Always emit final_plan so the UI shows the plan even when save failed
+                if payload is not None:
+                    push_event({
+                        "type": "final_plan",
+                        "plan": payload.get("plan", ""),
+                        "remarks": payload.get("remarks", ""),
+                        "session_id": sid,
+                    })
                 try:
                     Path(path).unlink(missing_ok=True)
                 except Exception:

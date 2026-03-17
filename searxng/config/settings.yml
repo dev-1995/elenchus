@@ -1,16 +1,14 @@
 # Minimal SearXNG config for Elenchus: enable JSON output for the search API.
 # See https://docs.searxng.org/admin/settings/settings_search.html
-# Removed: google (403), duckduckgo (CAPTCHA), wikidata (timeout), ahmia/torch (load failures),
-# brave (rate limit: "Too many request (suspended_time=180)").
+# keep_only avoids loading brave (causes KeyError when removed) and other problematic engines.
 use_default_settings:
   engines:
-    remove:
-      - google
-      - duckduckgo
-      - wikidata
-      - ahmia
-      - torch
-      - brave
+    keep_only:
+      - bing
+      - mojeek
+      - startpage
+      - wikipedia
+      - wikimedia
 
 server:
   secret_key: "change-me-in-production"

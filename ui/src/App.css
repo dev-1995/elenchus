@@ -328,6 +328,27 @@ h1 {
 [data-theme="light"] .turn.openai .turn-bubble { background: rgba(4, 120, 87, 0.08); border-color: rgba(4, 120, 87, 0.3); }
 [data-theme="light"] .turn.gemini .turn-bubble { background: rgba(29, 78, 216, 0.08); border-color: rgba(29, 78, 216, 0.3); }
 [data-theme="light"] .turn.claude .turn-bubble { background: rgba(180, 83, 9, 0.08); border-color: rgba(180, 83, 9, 0.3); }
+
+/* Thinking indicator at bottom of timeline (latest message) */
+.turn-row.turn--thinking {
+  margin-top: 0.5rem;
+}
+.turn-bubble--thinking {
+  opacity: 0.9;
+}
+.turn-bubble--thinking .thinking-text {
+  color: var(--text-secondary);
+  font-style: italic;
+  font-size: 0.875rem;
+}
+@keyframes thinking-pulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+.turn--thinking .turn-bubble--thinking {
+  animation: thinking-pulse 1.5s ease-in-out infinite;
+}
+
 .turn .agent-line {
   display: inline-flex;
   align-items: center;
@@ -553,6 +574,7 @@ h1 {
 .markdown-content a {
   color: var(--openai);
   text-decoration: none;
+  cursor: pointer;
 }
 .markdown-content a:hover {
   text-decoration: underline;

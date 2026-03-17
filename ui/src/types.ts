@@ -4,6 +4,7 @@ export type SSEEvent =
   | { type: "connected" }
   | { type: "ping" }
   | { type: "start"; problem: string; aspects?: string[]; research_available?: boolean }
+  | { type: "agent_thinking"; agent: string }
   | {
       type: "turn";
       point_id: number;

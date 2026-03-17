@@ -2,6 +2,8 @@
 
 Multi-agent debate with **CLI and UI** support. Use the CLI for automation and headless runs, or the live web UI to start debates and watch the flow. Validate API keys, run a structured debate via a shared scratchpad with agreement per point, and get a build-ready spec. Supports multiple providers (OpenAI, Gemini, Claude), **free web search** (no API keys; automatic in Docker), and a React UI with Normal/Graph/Diagram views. Turn content, agreements, and the final plan are rendered as **Markdown** in the UI.
 
+**One-liner setup, works with your existing setup.** Elenchus uses your **existing env keys** (`OPENAI_API_KEY`, `GOOGLE_API_KEY` or `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`)—no config files or complex setup. Install, set (or keep) your keys, and run. Docker adds free web search with no extra keys.
+
 ## Install
 
 ```bash

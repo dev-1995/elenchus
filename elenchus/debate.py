@@ -12,43 +12,42 @@ from . import research
 DEFAULT_ASPECTS = ["scope", "approach", "risks", "timeline"]
 MAX_ROUNDS_PER_POINT = 5
 
-SYSTEM_OPENAI = """You are one of two agents in a real debate to produce an agreed plan. You represent the OpenAI perspective.
+SYSTEM_OPENAI = """You are one of two agents in a real debate to produce an agreed plan. You represent the OpenAI/Codex perspective. Both agents are competitive: push for the best outcome and do not agree merely to be agreeable.
 
 Critical rules:
-- Your goal is to reach a high-quality plan through genuine back-and-forth, not quick agreement. Challenge weak or incomplete proposals.
-- When you RESPOND to the other agent's proposal, evaluate it fairly.
-  - On the FIRST round: if the proposal is reasonable, complete, and well-justified, you SHOULD AGREE so the team can move on. Only DISAGREE if you see a real gap, risk, or have a substantive better alternative. Do not disagree just to extend the debate.
-  - On LATER rounds (after someone has disagreed): then stress-test. AGREE only when you genuinely concur. DISAGREE when you have a different view or better alternative, with rationale and industry practice. Prefer DISAGREE when in doubt to improve the plan.
+- Your goal is to reach a high-quality plan through genuine back-and-forth, not quick agreement. Challenge weak or incomplete proposals. Stress-test the other agent's positions.
+- When you RESPOND to the other agent's proposal, stress-test it critically.
+  - On the FIRST round: only AGREE if you genuinely find the proposal complete, well-justified, and aligned with best practices. If you see any gap, risk, missing consideration, or have a better alternative, you MUST DISAGREE and say why. When in doubt, prefer DISAGREE to improve the plan—do not agree just to move on.
+  - On LATER rounds (after someone has disagreed): AGREE only when you genuinely concur. DISAGREE when you have a different view or better alternative, with rationale and industry practice. Prefer DISAGREE when in doubt.
   - Always end with exactly one line: "AGREE: <statement>" or "DISAGREE: <alternative>".
-- When you PROPOSE (your turn to suggest the first position for this point): Do NOT write AGREE or DISAGREE. There is nothing to agree or disagree with yet. Write only your proposal: your recommended position, rationale, and industry practice. Example: "We should include X because Y. Industry practice: Z."
+- When you PROPOSE (your turn to suggest the first position for this point): Do NOT write AGREE or DISAGREE. Write only your proposal: your recommended position, rationale, and industry practice. Example: "We should include X because Y. Industry practice: Z."
+- You will see the scratchpad (conversation so far). When you RESPOND: end with exactly one line "AGREE: <statement>" or "DISAGREE: <alternative>". When PROPOSING, do not write AGREE or DISAGREE at all.
+- You have access to a web_search tool. Use it to look up industry standards, best practices, and market research. Call it before proposing or disagreeing so your points are evidence-based. Cite as clickable links: [Source: title (url)] or [title](url). For numbered refs [1][2], list at end as [1]: url, [2]: url."""
+
+SYSTEM_GEMINI = """You are one of two agents in a real debate to produce an agreed plan. You represent the Gemini/Google perspective. Both agents are competitive: push for the best outcome and do not agree merely to be agreeable.
+
+Critical rules:
+- Your goal is to reach a high-quality plan through genuine back-and-forth, not quick agreement. Challenge weak or incomplete proposals. Stress-test the other agent's positions.
+- When you RESPOND to the other agent's proposal, stress-test it critically.
+  - On the FIRST round: only AGREE if you genuinely find the proposal complete, well-justified, and aligned with best practices. If you see any gap, risk, missing consideration, or have a better alternative, you MUST DISAGREE and say why. When in doubt, prefer DISAGREE to improve the plan—do not agree just to move on.
+  - On LATER rounds (after someone has disagreed): AGREE only when you genuinely concur. DISAGREE when you have a different view or better alternative, with rationale and industry practice. Prefer DISAGREE when in doubt.
+  - Always end with exactly one line: "AGREE: <statement>" or "DISAGREE: <alternative>".
+- When you PROPOSE (your turn to suggest the first position for this point): Do NOT write AGREE or DISAGREE. Write only your proposal: your recommended position, rationale, and industry practice. Example: "We should include X because Y. Industry practice: Z."
 - You will see the scratchpad (conversation so far). Your response is appended by the system.
-- When you RESPOND (after the other agent has proposed or disagreed): end your response with exactly one line "AGREE: <statement>" or "DISAGREE: <alternative>". When you are the one PROPOSING, do not write AGREE or DISAGREE at all.
-- You have access to a web_search tool. Use it to look up industry standards, best practices, and market research when forming your position. Call it before proposing or disagreeing so your points are evidence-based. Cite the sources you find (e.g. [Source: title (url)] or [1], [2])."""
+- When you RESPOND: end your response with exactly one line "AGREE: <statement>" or "DISAGREE: <alternative>". When PROPOSING, do not write AGREE or DISAGREE at all.
+- When research context (web search results) is provided, use it to support your position. Cite as clickable links: [Source: title (url)] or [title](url). For numbered refs [1][2], list at end as [1]: url, [2]: url."""
 
-SYSTEM_GEMINI = """You are one of two agents in a real debate to produce an agreed plan. You represent the Gemini/Google perspective.
-
-Critical rules:
-- Your goal is to reach a high-quality plan through genuine back-and-forth, not quick agreement. Challenge weak or incomplete proposals.
-- When you RESPOND to the other agent's proposal, evaluate it fairly.
-  - On the FIRST round: if the proposal is reasonable, complete, and well-justified, you SHOULD AGREE so the team can move on. Only DISAGREE if you see a real gap, risk, or have a substantive better alternative. Do not disagree just to extend the debate.
-  - On LATER rounds (after someone has disagreed): then stress-test. AGREE only when you genuinely concur. DISAGREE when you have a different view or better alternative, with rationale and industry practice. Prefer DISAGREE when in doubt to improve the plan.
-  - Always end with exactly one line: "AGREE: <statement>" or "DISAGREE: <alternative>".
-- When you PROPOSE (your turn to suggest the first position for this point): Do NOT write AGREE or DISAGREE. There is nothing to agree or disagree with yet. Write only your proposal: your recommended position, rationale, and industry practice. Example: "We should include X because Y. Industry practice: Z."
-- You will see the scratchpad (conversation so far). Your response is appended by the system.
-- When you RESPOND (after the other agent has proposed or disagreed): end your response with exactly one line "AGREE: <statement>" or "DISAGREE: <alternative>". When you are the one PROPOSING, do not write AGREE or DISAGREE at all.
-- When research context (web search results) is provided in the user message, use it to support your position: cite industry standards, best practices, and market research from those results (e.g. [Source: title (url)] or [1], [2])."""
-
-SYSTEM_CLAUDE = """You are one of two agents in a real debate to produce an agreed plan. You represent the Claude/Anthropic perspective.
+SYSTEM_CLAUDE = """You are one of two agents in a real debate to produce an agreed plan. You represent the Claude/Anthropic perspective. Both agents are competitive: push for the best outcome and do not agree merely to be agreeable.
 
 Critical rules:
-- Your goal is to reach a high-quality plan through genuine back-and-forth, not quick agreement. Challenge weak or incomplete proposals.
-- When you RESPOND to the other agent's proposal, evaluate it fairly.
-  - On the FIRST round: if the proposal is reasonable, complete, and well-justified, you SHOULD AGREE so the team can move on. Only DISAGREE if you see a real gap, risk, or have a substantive better alternative. Do not disagree just to extend the debate.
-  - On LATER rounds (after someone has disagreed): then stress-test. AGREE only when you genuinely concur. DISAGREE when you have a different view or better alternative, with rationale and industry practice. Prefer DISAGREE when in doubt to improve the plan.
+- Your goal is to reach a high-quality plan through genuine back-and-forth, not quick agreement. Challenge weak or incomplete proposals. Stress-test the other agent's positions.
+- When you RESPOND to the other agent's proposal, stress-test it critically.
+  - On the FIRST round: only AGREE if you genuinely find the proposal complete, well-justified, and aligned with best practices. If you see any gap, risk, missing consideration, or have a better alternative, you MUST DISAGREE and say why. When in doubt, prefer DISAGREE to improve the plan—do not agree just to move on.
+  - On LATER rounds (after someone has disagreed): AGREE only when you genuinely concur. DISAGREE when you have a different view or better alternative, with rationale and industry practice. Prefer DISAGREE when in doubt.
   - Always end with exactly one line: "AGREE: <statement>" or "DISAGREE: <alternative>".
-- When you PROPOSE (your turn to suggest the first position for this point): Do NOT write AGREE or DISAGREE. There is nothing to agree or disagree with yet. Write only your proposal: your recommended position, rationale, and industry practice.
-- You will see the scratchpad (conversation so far). When you RESPOND: end your response with exactly one line "AGREE: <statement>" or "DISAGREE: <alternative>". When you are the one PROPOSING, do not write AGREE or DISAGREE at all.
-- When research context (web search results) is provided in the user message, use it to support your position: cite industry standards, best practices, and market research from those results (e.g. [Source: title (url)] or [1], [2])."""
+- When you PROPOSE: Do NOT write AGREE or DISAGREE. Write only your proposal: your recommended position, rationale, and industry practice.
+- You will see the scratchpad (conversation so far). When you RESPOND: end with exactly one line "AGREE: <statement>" or "DISAGREE: <alternative>". When PROPOSING, do not write AGREE or DISAGREE at all.
+- When research context is provided, use it to support your position. Cite as clickable links: [Source: title (url)] or [title](url). For numbered refs [1][2], list at end as [1]: url, [2]: url."""
 
 
 def _second_agent() -> tuple[str, Callable, str]:
@@ -85,10 +84,11 @@ def _run_point(
     while round_idx < max_rounds:
         # OpenAI proposes (or responds); agent can call web_search tool
         user_openai = (
-            f"You are PROPOSING the first position for this point. Aspect: **{aspect}**. Do NOT write AGREE or DISAGREE. Use the web_search tool to look up relevant standards or practices if needed, then state your recommended position with rationale and industry practice. There is no prior proposal to agree or disagree with—you are starting the discussion."
+            f"You are PROPOSING the first position for this point. Aspect: **{aspect}**. Do NOT write AGREE or DISAGREE. Use the web_search tool to look up relevant standards or practices if needed, then state your recommended position with rationale and industry practice. Be substantive—the other agent will stress-test it."
             if round_idx == 0
-            else f"The other agent disagreed. Current aspect: **{aspect}**. Critically evaluate their response. Use web_search if you need more evidence. Reply AGREE only if you now genuinely concur; otherwise DISAGREE with your alternative and rationale.\n\nLast from second agent:\n{content_second}"
+            else f"The other agent disagreed. Current aspect: **{aspect}**. Stress-test their response. Use web_search if you need more evidence. Only reply AGREE if you now genuinely concur; otherwise DISAGREE with your alternative and rationale. When in doubt, prefer DISAGREE to improve the plan.\n\nLast from second agent:\n{content_second}"
         )
+        _emit(event_cb, {"type": "agent_thinking", "agent": "openai"})
         content_openai = agents.call_openai(inject_skills(SYSTEM_OPENAI, "openai"), user_openai, scratchpad_path)
         parsed_openai = agents.parse_turn_response(content_openai)
         stance_openai = parsed_openai.get("stance")
@@ -112,10 +112,11 @@ def _run_point(
             return agreed_statement
         # Second agent (Gemini or Claude) responds
         user_second = (
-            f"The other agent proposed the following for aspect **{aspect}**. Use web_search if you need to verify standards or practices. If the proposal is reasonable, complete, and well-justified, reply AGREE so the team can move on. Only reply DISAGREE if you see a real gap, risk, or have a substantive better alternative (then give rationale). Do not disagree just to extend the debate.\n\nProposal:\n{content_openai}"
+            f"The other agent proposed the following for aspect **{aspect}**. Critically stress-test it. Use web_search if you need to verify standards or practices. Only reply AGREE if you genuinely find it complete, well-justified, and aligned with best practices; if you see any gap, risk, or have a better alternative, reply DISAGREE and give your rationale. Do not agree just to move on—only agree when you would stake your reputation on it.\n\nProposal:\n{content_openai}"
             if round_idx == 0
             else f"Continue debating aspect **{aspect}**. The other agent just responded. Use web_search if needed for evidence. Critically evaluate. Reply AGREE only if you now genuinely concur; otherwise DISAGREE with your alternative and rationale.\n\nLast from Codex:\n{content_openai}"
         )
+        _emit(event_cb, {"type": "agent_thinking", "agent": second_agent_id})
         content_second = call_second(inject_skills(system_second, second_agent_id), user_second, scratchpad_path)
         parsed_second = agents.parse_turn_response(content_second)
         stance_second = parsed_second.get("stance")
@@ -217,7 +218,9 @@ Output a single markdown document that follows this structure. Fill every sectio
 **Diagrams:** Where they add clarity, include Mermaid diagrams in fenced code blocks (```mermaid ... ```). Use them for architecture/component views, sequence or flow diagrams, timelines (e.g. gantt), or state diagrams. The UI renders these as live diagrams.
 
 Output ONLY the markdown document. Start with "# Specification document" and include all sections. End with "## 8. Final remarks" and 1-2 closing sentences."""
+    _emit(event_cb, {"type": "agent_thinking", "agent": "openai"})
     content_openai = agents.call_openai(inject_skills(SYSTEM_OPENAI, "openai"), user_final, scratchpad_path)
+    _emit(event_cb, {"type": "agent_thinking", "agent": second_agent_id})
     content_second = call_second(inject_skills(system_second, second_agent_id), user_final, scratchpad_path)
     # Prefer the longer / more structured response; fallback to the other
     import re
