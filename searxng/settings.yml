@@ -1,0 +1,33 @@
+# Elenchus SearXNG config (aligned with smart-learn layout; no nginx).
+# Engines: only those that work from Docker without CAPTCHA/rate limits (see searxng#2989, #1081).
+use_default_settings:
+  engines:
+    keep_only:
+      - bing
+      - mojeek
+      - wikipedia
+      - wikimedia
+
+server:
+  port: 8080
+  bind_address: "0.0.0.0"
+  secret_key: "change-me-in-production"
+  base_url: http://localhost:8585/
+  limiter: false
+  image_proxy: false
+
+search:
+  safe_search: 0
+  formats:
+    - html
+    - json
+
+outgoing:
+  request_timeout: 3.0
+  max_request_timeout: 15.0
+
+botdetection:
+  ip_limit:
+    enabled: false
+
+limiter: false

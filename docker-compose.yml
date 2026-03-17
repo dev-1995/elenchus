@@ -24,11 +24,11 @@ services:
     ports:
       - "8585:8080"
     volumes:
-      # Read-write so container entrypoint can chown; avoid "Read-only file system" at startup
-      - ./searxng/config:/etc/searxng
+      - ./searxng:/etc/searxng
       - searxng-data:/var/cache/searxng
     environment:
       - SEARXNG_BASE_URL=http://localhost:8585/
+      - SEARXNG_SECRET=${SEARXNG_SECRET:-change-me-in-production}
     restart: unless-stopped
 
 volumes:
